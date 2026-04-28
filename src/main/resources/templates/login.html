@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Login Page</h1>
+    <!-- action /login goes to your @PostMapping("/login") -->
+    <form action="/login" method="post">
+
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+        <label>Email</label>
+        <!-- name="email" must match @RequestParam String email -->
+        <input type="email" name="email" placeholder="email@uni.edu"/>
+
+        <label>Password</label>
+        <input type="password" name="password"/>
+
+        <button type="submit">Login</button>
+
+        <p>No account? <a href="/register">Register</a></p>
+    </form>
+
+</body>
+</html>

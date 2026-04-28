@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/register}" th:object="${user}" method="post">
+
+    <!-- show error message if one exists -->
+    <label>Full Name</label>
+    <!-- th:field binds this input to user.fullName -->
+    <input type="text" th:field="*{username}" placeholder="Your name"/>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" placeholder="email@uni.edu"/>
+
+    <label>Password</label>
+    <input type="password" th:field="*{password}"/>
+
+    <button type="submit">Register</button>
+
+    <p>Already have an account? <a href="/login">Login</a></p>
+</form>
+
+
+</body>
+</html>
